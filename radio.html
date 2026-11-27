@@ -451,7 +451,7 @@ function ubToggleBgAudio() {
     _ubBgAudio.play().then(function() {
       _ubBgPlaying = true;
       if (btn) btn.textContent = '⏸ PAUSE BACKGROUND';
-      ubSetupMediaSession();
+      // Media Session + resume/keep-alive now owned by radio-player.js (it watches ubBgAudio too)
     }).catch(function(e) {
       console.warn('BG audio failed:', e);
     });
@@ -462,30 +462,6 @@ function ubToggleBgAudio() {
   }
 }
 
-function ubSetupMediaSession() {
-  if (!('mediaSession' in navigator)) return;
-  navigator.mediaSession.metadata = new MediaMetadata({
-    title: 'UniBeatz Radio',
-    artist: 'Live DJ Set · 24/7 Broadcast',
-    album: 'Empire Rotation',
-    artwork: [
-      { src: 'radio-now-playing-512.jpg', sizes: '512x341', type: 'image/jpeg' },
-      { src: 'radio-now-playing-192.jpg', sizes: '192x128', type: 'image/jpeg' }
-    ]
-  });
-  navigator.mediaSession.setActionHandler('play', function() {
-    if (_ubBgAudio) _ubBgAudio.play();
-    _ubBgPlaying = true;
-  });
-  navigator.mediaSession.setActionHandler('pause', function() {
-    if (_ubBgAudio) _ubBgAudio.pause();
-    _ubBgPlaying = false;
-  });
-  navigator.mediaSession.setActionHandler('stop', function() {
-    if (_ubBgAudio) { _ubBgAudio.pause(); _ubBgAudio.currentTime = 0; }
-    _ubBgPlaying = false;
-  });
-}
 </script>
 <!-- NOTIFICATIONS PANEL (real system — unibeatz-notifications.js; display only, no admin controls) -->
 <div id="ubNotificationsPanel" class="ub-notifications-panel" style="display:none">

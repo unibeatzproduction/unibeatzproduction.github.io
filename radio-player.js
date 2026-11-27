@@ -17,13 +17,20 @@ let _wakeLock         = null;
 // Prevents radio-player from fighting back and resuming the paused player
 window.ubRadioIntentionalPause = false;
 
+// Last element the user actually played — resume prefers this one
+let lastActiveAudio = null;
+
 // Returns whichever player is currently active
 function activePlayer(){
   const main    = document.getElementById('mainStationAudio');
+  const bg      = document.getElementById('ubBgAudio');
   const channel = document.getElementById('channelAudio');
   if(main    && !main.paused    && main.src)    return main;
+  if(bg      && !bg.paused      && bg.src)      return bg;
   if(channel && !channel.paused && channel.src) return channel;
+  if(lastActiveAudio && lastActiveAudio.src && lastActiveAudio.src !== window.location.href) return lastActiveAudio;
   if(main?.src    && main.src    !== window.location.href) return main;
+  if(bg?.src      && bg.src      !== window.location.href) return bg;
   if(channel?.src && channel.src !== window.location.href) return channel;
   return channel;
 }
@@ -31,6 +38,7 @@ function activePlayer(){
 function allPlayers(){
   return [
     document.getElementById('mainStationAudio'),
+    document.getElementById('ubBgAudio'),
     document.getElementById('channelAudio')
   ].filter(Boolean);
 }
@@ -65,12 +73,20 @@ function setupMediaControls(){
       try{ await a?.play(); } catch(e){}
       updateMediaSession();
     });
-    // Android fires pause from notification — only resume if not an intentional switch
+    // User tapped pause in the notification / lock screen — respect it, don't fight back.
+    // System interruptions fire the audio element's 'pause' event instead, and those DO resume.
     navigator.mediaSession.setActionHandler('pause', () => {
       if(window.ubRadioIntentionalPause){ window.ubRadioIntentionalPause = false; return; }
-      setTimeout(tryResume, 150);
-      setTimeout(tryResume, 1000);
+      userPaused = true; shouldResume = false;
+      const a = activePlayer();
+      try{ a?.pause(); } catch(e){}
+      updateMediaSession();
     });
+    try{ navigator.mediaSession.setActionHandler('stop', () => {
+      userPaused = true; shouldResume = false;
+      allPlayers().forEach(a => { try{ a.pause(); } catch(e){} });
+      updateMediaSession();
+    }); } catch(e){}
     navigator.mediaSession.setActionHandler('previoustrack', () => {
       document.getElementById('chPrev')?.click();
       setTimeout(updateMediaSession, 300);
@@ -95,7 +111,9 @@ async function tryResume(){
   lastResume = now;
   // Don't resume if another player is already playing
   if(allPlayers().some(a => a && !a.paused)) return;
-  for(const audio of allPlayers()){
+  // Prefer the player the user was actually listening to
+  const order = [lastActiveAudio, ...allPlayers()].filter(Boolean);
+  for(const audio of order){
     if(!audio.src || audio.src === window.location.href) continue;
     if(!audio.paused) return;
     try{
@@ -106,6 +124,26 @@ async function tryResume(){
     } catch(e){
       if(e.name === 'NotAllowedError') setTimeout(tryResume, 800);
     }
+  }
+}
+
+// Live stream died (network drop, Live365 hiccup) — play() alone won't revive a dead
+// connection, so reset the source and load it fresh, then play. Live365 players only.
+let _lastReload = 0;
+async function reloadStream(audio){
+  if(!audio || !shouldResume || userPaused) return;
+  if(!audio.src || !audio.src.includes('live365.com')) return;
+  const now = Date.now();
+  if(now - _lastReload < 4000) return; // don't hammer the stream
+  _lastReload = now;
+  try{
+    audio.src = 'https://streaming.live365.com/a01878?ub=' + now;
+    audio.load();
+    await audio.play();
+    navigator.mediaSession && (navigator.mediaSession.playbackState = 'playing');
+    updateMediaSession();
+  } catch(e){
+    if(e.name === 'NotAllowedError') setTimeout(() => reloadStream(audio), 800);
   }
 }
 
@@ -152,6 +190,7 @@ function attachToAudio(audio){
 
   audio.addEventListener('play', async () => {
     listenerStarted = true; shouldResume = true; userPaused = false;
+    lastActiveAudio = audio;
     navigator.mediaSession && (navigator.mediaSession.playbackState = 'playing');
     updateMediaSession();
     startKeepAlive();
@@ -169,12 +208,13 @@ function attachToAudio(audio){
       updateMediaSession();
       return;
     }
-    // Notification or system interrupted — fight back
+    // Notification or system interrupted — fight back.
+    // First attempt waits 400ms so a manual-pause tap (tracked at 200ms) lands first.
     shouldResume = true; userPaused = false;
-    setTimeout(tryResume, 100);
-    setTimeout(tryResume, 500);
-    setTimeout(tryResume, 1200);
-    setTimeout(tryResume, 2500);
+    setTimeout(tryResume, 400);
+    setTimeout(tryResume, 900);
+    setTimeout(tryResume, 1800);
+    setTimeout(tryResume, 3500);
     updateMediaSession();
   });
 
@@ -183,7 +223,13 @@ function attachToAudio(audio){
   });
 
   audio.addEventListener('stalled', () => {
-    if(!window.ubRadioIntentionalPause) tryResume();
+    if(window.ubRadioIntentionalPause) return;
+    tryResume();
+    // Still stuck after a few seconds — the connection is dead, reload the stream.
+    setTimeout(() => { if(audio.paused && shouldResume && !userPaused) reloadStream(audio); }, 6000);
+  });
+  audio.addEventListener('error', () => {
+    if(listenerStarted && !userPaused && !window.ubRadioIntentionalPause) reloadStream(audio);
   });
   audio.addEventListener('canplay', () => { if(shouldResume && !userPaused && !window.ubRadioIntentionalPause) tryResume(); });
   audio.addEventListener('loadedmetadata', updateMediaSession);
@@ -212,7 +258,7 @@ function setupWindowEvents(){
   window.addEventListener('resume',   () => { if(shouldResume && !window.ubRadioIntentionalPause) tryResume(); });
 
   // Track manual pause from our buttons
-  ['chPlay', 'mainStationPlay'].forEach(id => {
+  ['chPlay', 'mainStationPlay', 'ubBgPlayBtn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', () => {
       setTimeout(() => {
         listenerStarted = true;
@@ -242,9 +288,8 @@ function boot(){
   watchNowPlaying();
 
   function tryAttach(){
-    const attached = allPlayers().filter(a => a._ubAttached).length;
     allPlayers().forEach(attachToAudio);
-    if(attached < 2) setTimeout(tryAttach, 500);
+    if(allPlayers().some(a => !a._ubAttached)) setTimeout(tryAttach, 500);
   }
   tryAttach();
   updateMediaSession();
