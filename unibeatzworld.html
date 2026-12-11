@@ -307,7 +307,7 @@ footer{padding:44px 32px 20px;background:#030305;border-top:1px solid rgba(201,1
         <a href="unipack.html" class="btn-unipack">🎛️ Open Studio</a>
         <a href="unipack.html#pricing" class="btn-unipack-blue">View Pricing</a>
       </div>
-      <div class="unipack-pricing">FREE FOREVER · PRO <strong>$9.99/mo</strong></div>
+      <div class="unipack-pricing">FREE FOREVER · INCLUDED WITH <strong>UNIBEATZ MEMBERSHIP</strong></div>
     </div>
     <div class="unipack-visual">
       <div class="unipack-visual-step">
@@ -490,8 +490,8 @@ footer{padding:44px 32px 20px;background:#030305;border-top:1px solid rgba(201,1
   <div class="section-modal-inner">
 <section id="membership">
   <div class="section-header">
-    <span class="section-label">Unlimited Access</span>
-    <h2 class="section-title">World Membership</h2>
+    <span class="section-label">One Membership</span>
+    <h2 class="section-title">UniBeatz Membership</h2>
     <span class="section-line"></span>
   </div>
   <div class="plans-grid">
@@ -500,10 +500,10 @@ footer{padding:44px 32px 20px;background:#030305;border-top:1px solid rgba(201,1
       <div class="plan-price">$29</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>5 Beat Downloads / Month</li>
-        <li>MP3 Format Only</li>
-        <li>Non-Exclusive License</li>
-        <li>1 Sound Pack / Month</li>
+        <li>Message to the Artist — full episodes</li>
+        <li>Radio perks — members-only DJ set replays, priority song requests, shoutouts</li>
+        <li>UniPack Pro included</li>
+        <li>Battle Pass included</li>
         <li>Email Support</li>
       </ul>
       <button class="btn-plan" onclick="openModal('Membership Starter','$29/month',UB_MEMBERSHIP_LINKS.starter)">Get Started</button>
@@ -514,13 +514,10 @@ footer{padding:44px 32px 20px;background:#030305;border-top:1px solid rgba(201,1
       <div class="plan-price">$79</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>Unlimited Downloads</li>
-        <li>WAV + Trackouts</li>
-        <li>Non-Exclusive License</li>
-        <li>All Sound Packs Included</li>
-        <li>Priority Support</li>
-        <li>Early Beat Access</li>
-        <li>10% Off Merch</li>
+        <li>Everything in Starter</li>
+        <li>UniPack Elite included</li>
+        <li>Battle Elite included</li>
+        <li>10% Off Studio Bookings</li>
       </ul>
       <button class="btn-plan" onclick="openModal('Membership Pro','$79/month',UB_MEMBERSHIP_LINKS.pro)">Go Pro</button>
     </div>
@@ -529,14 +526,11 @@ footer{padding:44px 32px 20px;background:#030305;border-top:1px solid rgba(201,1
       <div class="plan-price">$149</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>Unlimited Everything</li>
-        <li>WAV + Trackouts + Stems</li>
-        <li>Exclusive Licensing Options</li>
-        <li>All Sound Packs + Future Drops</li>
-        <li>VIP Direct Access</li>
+        <li>Everything in Pro</li>
         <li>Free Monthly Studio Hour</li>
+        <li>VIP Direct Access</li>
         <li>20% Off Merch</li>
-        <li>Custom Beat Discounts</li>
+        <li>UniPack Master included when it launches</li>
       </ul>
       <button class="btn-plan" onclick="openModal('Membership Elite','$149/month',UB_MEMBERSHIP_LINKS.elite)">Go Elite</button>
     </div>
@@ -953,9 +947,9 @@ let _stripe='';
 const UB_MEMBERSHIP_LINKS = { starter: 'https://buy.stripe.com/cNi14g3V00Gy1PS89g93y0A', pro: 'https://buy.stripe.com/bJe4gs9fk2OG1PS2OW93y0B', elite: 'https://buy.stripe.com/9B6eV62QW4WO2TW75c93y0C' };
 function openModal(name,price,stripe=''){_stripe=stripe;document.getElementById('modal-title').textContent=name;document.getElementById('modal-sub').textContent='Price: '+price;document.getElementById('modal').classList.add('active');}
 function processPayment(){
-  const n=document.getElementById('mName')?.value,e=document.getElementById('mEmail')?.value;
+  const n=document.getElementById('mName')?.value.trim(),e=document.getElementById('mEmail')?.value.trim();
   if(!n||!e){showToast('Please fill in name and email');return;}
-  if(_stripe){window.location.href=_stripe;return;}
+  if(_stripe){const sep=_stripe.includes('?')?'&':'?';window.location.href=_stripe+sep+'prefilled_email='+encodeURIComponent(e)+'&client_reference_id='+encodeURIComponent(e);return;}
   showToast('Membership payment link coming soon — check back shortly.');
 }
 function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}

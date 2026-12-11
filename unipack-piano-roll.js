@@ -328,9 +328,9 @@
       step.dataset.step = i;
       step.id = 'ubMelodyStep' + i;
       if (!master) {
-        step.title = 'Upgrade to Master tier to use the Melody track';
+        step.title = 'Melody track is included with Membership Elite when it launches';
         step.onclick = function() {
-          if (typeof showPaywall === 'function') showPaywall('Melody track (piano roll) is a Master tier feature ($39.99/mo).');
+          if (typeof showPaywall === 'function') showPaywall('Melody track (piano roll) is a Master feature — included with Membership Elite when it launches.');
         };
       } else {
         (function(stepIndex) {

@@ -444,8 +444,8 @@ loadFirestoreBeats();
 <!-- MEMBERSHIP -->
 <section id="membership">
   <div class="sec-hd">
-    <span class="sec-label">Unlimited Access</span>
-    <h2 class="sec-title">Membership Plans</h2>
+    <span class="sec-label">One Membership</span>
+    <h2 class="sec-title">UniBeatz Membership</h2>
     <span class="sec-line"></span>
   </div>
   <div class="plans-grid">
@@ -454,10 +454,11 @@ loadFirestoreBeats();
       <div class="plan-price">$29</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>5 Beat Downloads / Month</li>
-        <li>MP3 Format</li>
-        <li>Non-Exclusive License</li>
-        <li>Basic Support</li>
+        <li>Message to the Artist — full episodes</li>
+        <li>Radio perks — members-only DJ set replays, priority song requests, shoutouts</li>
+        <li>UniPack Pro included</li>
+        <li>Battle Pass included</li>
+        <li>Email Support</li>
       </ul>
       <button class="btn-gold btn-full" onclick="openModal('Membership Starter','$29/month',UB_MEMBERSHIP_LINKS.starter)">Get Started</button>
     </div>
@@ -467,10 +468,9 @@ loadFirestoreBeats();
       <div class="plan-price">$79</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>Unlimited Downloads</li>
-        <li>WAV + Trackouts</li>
-        <li>Priority Support</li>
-        <li>Early Beat Access</li>
+        <li>Everything in Starter</li>
+        <li>UniPack Elite included</li>
+        <li>Battle Elite included</li>
         <li>10% Off Studio Bookings</li>
       </ul>
       <button class="btn-gold btn-full" onclick="openModal('Membership Pro','$79/month',UB_MEMBERSHIP_LINKS.pro)">Go Pro</button>
@@ -480,11 +480,11 @@ loadFirestoreBeats();
       <div class="plan-price">$149</div>
       <div class="plan-period">/ month</div>
       <ul class="plan-features">
-        <li>Unlimited Everything</li>
-        <li>WAV + Trackouts + Stems</li>
-        <li>Exclusive Licensing</li>
-        <li>VIP Direct Access</li>
+        <li>Everything in Pro</li>
         <li>Free Monthly Studio Hour</li>
+        <li>VIP Direct Access</li>
+        <li>20% Off Merch</li>
+        <li>UniPack Master included when it launches</li>
       </ul>
       <button class="btn-gold btn-full" onclick="openModal('Membership Elite','$149/month',UB_MEMBERSHIP_LINKS.elite)">Go Elite</button>
     </div>
@@ -937,7 +937,7 @@ function closeBeatLicenseModal(){
 }
 function closeModal(){document.getElementById('modal').classList.remove('active');}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal();});
-function processPayment(){const n=document.getElementById('mName').value,e=document.getElementById('mEmail').value;if(!n||!e){showToast('Fill in name and email');return;}if(_stripe){window.location.href=_stripe;}else{showToast('Membership payment link coming soon — check back shortly.');}}
+function processPayment(){const n=document.getElementById('mName').value.trim(),e=document.getElementById('mEmail').value.trim();if(!n||!e){showToast('Fill in name and email');return;}if(_stripe){const sep=_stripe.includes('?')?'&':'?';window.location.href=_stripe+sep+'prefilled_email='+encodeURIComponent(e)+'&client_reference_id='+encodeURIComponent(e);}else{showToast('Membership payment link coming soon — check back shortly.');}}
 
 // STUDIO MODAL
 function openStudioModal(){document.getElementById('studioModal').classList.add('active');}

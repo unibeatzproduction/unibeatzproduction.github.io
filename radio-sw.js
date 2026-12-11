@@ -4,7 +4,6 @@ const CACHE = 'unibeatz-radio-v3';
 const SHELL = [
   '/radio.css',
   '/radio.js',
-  '/radio-premium-popup.js',
   '/unibeatz-radio-cover-v2.svg',
   'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap'
 ];

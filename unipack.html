@@ -394,8 +394,8 @@
         <div class="midi-locked" id="midiLocked" style="display:none;">
           <div class="midi-locked-icon">🔒</div>
           <div class="midi-locked-title">MIDI Studio Locked</div>
-          <div class="midi-locked-text">Upgrade to Pro to build custom drum patterns and export as MIDI files.</div>
-          <button class="btn-gold" onclick="upgradeTo('pro')">💎 Upgrade to Pro</button>
+          <div class="midi-locked-text">Included with UniBeatz Membership — Starter $29/mo.</div>
+          <button class="btn-gold" onclick="upgradeTo('pro')">💎 Get Membership Starter — $29/mo</button>
         </div>
         <!-- Main MIDI UI -->
         <div id="midiMain">
@@ -448,7 +448,7 @@
       <div class="usage-meter" id="usageMeter">
         <div class="usage-row"><span id="usageLabel">📊 Free Tier</span><span id="usageCount">0/3 exports</span></div>
         <div class="usage-bar"><div class="usage-fill" id="usageFill" style="width:0%;"></div></div>
-        <div style="font-size:0.74rem;color:var(--gray);margin-top:6px;text-align:center;" id="usageNote">Resets monthly · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeToPro()">Upgrade to Pro</a></div>
+        <div style="font-size:0.74rem;color:var(--gray);margin-top:6px;text-align:center;" id="usageNote">Resets monthly · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeToPro()">Upgrade with Membership</a></div>
       </div>
       <!-- PACK INFO -->
       <div class="panel-section">
@@ -503,13 +503,13 @@
   <div class="modal modal-paywall">
     <button class="modal-close" onclick="closePaywall()">✕</button>
     <div class="modal-icon">⚡</div>
-    <div class="modal-title">Upgrade Your UniPack Tier</div>
+    <div class="modal-title">Get UniPack Pro &amp; Elite With Membership</div>
     <p class="modal-sub" id="paywallReason">Unlock more features and higher limits.</p>
     <div class="paywall-tiers">
-      <div class="paywall-tier paywall-tier-pro" onclick="upgradeTo('pro')">
+      <a href="index.html#membership" class="paywall-tier paywall-tier-pro" style="text-decoration:none;color:inherit;">
         <div class="paywall-tier-head">
           <div class="paywall-tier-name">💎 UniPack PRO</div>
-          <div class="paywall-tier-price">$9.99<span>/mo</span></div>
+          <div class="paywall-tier-price">Included<span> · Starter $29/mo</span></div>
         </div>
         <ul class="paywall-tier-features">
           <li>✓ Unlimited exports</li>
@@ -519,13 +519,13 @@
           <li>✓ WAV + MP3 export</li>
           <li>✓ MIDI Studio (1 pattern)</li>
         </ul>
-        <button class="btn-blue btn-full">Get UniPack Pro</button>
-      </div>
-      <div class="paywall-tier paywall-tier-elite paywall-tier-featured" onclick="upgradeTo('elite')">
+        <span class="btn-blue btn-full" style="display:block;text-align:center;">Get Membership Starter — $29/mo</span>
+      </a>
+      <a href="index.html#membership" class="paywall-tier paywall-tier-elite paywall-tier-featured" style="text-decoration:none;color:inherit;">
         <div class="paywall-tier-flag">🔥 Best Value</div>
         <div class="paywall-tier-head">
           <div class="paywall-tier-name">🥇 UniPack ELITE</div>
-          <div class="paywall-tier-price">$19.99<span>/mo</span></div>
+          <div class="paywall-tier-price">Included<span> · Pro $79/mo</span></div>
         </div>
         <ul class="paywall-tier-features">
           <li>✓ Everything in Pro</li>
@@ -535,37 +535,22 @@
           <li>✓ Save 20 projects</li>
           <li>✓ Discord access</li>
         </ul>
-        <button class="btn-gold btn-full">Get UniPack Elite</button>
-      </div>
-      <div style="display:none" aria-hidden="true"><div class="paywall-tier paywall-tier-master" onclick="joinMasterWaitlist()">
-        <div class="paywall-tier-flag paywall-tier-flag-soon">Coming Soon</div>
-        <div class="paywall-tier-head">
-          <div class="paywall-tier-name">👑 UniPack MASTER</div>
-          <div class="paywall-tier-price">$39.99<span>/mo</span></div>
-        </div></div>
-        <ul class="paywall-tier-features">
-          <li>✓ Everything in Elite</li>
-          <li>✓ 200 files per pack</li>
-          <li>✓ Unlimited MIDI patterns</li>
-          <li>✓ Melody track + swing</li>
-          <li>✓ <b>Stem separation</b> 🎯</li>
-          <li>✓ Priority support</li>
-        </ul>
-        <button class="btn-master btn-full">🔔 Notify Me</button>
-      </div>
+        <span class="btn-gold btn-full" style="display:block;text-align:center;">Get Membership Pro — $79/mo</span>
+      </a>
     </div>
-    <p style="font-size:0.7rem;color:var(--gray);text-align:center;margin-top:14px;">Secure checkout via Stripe · Cancel anytime</p>
+    <p style="font-size:0.74rem;color:var(--gray);text-align:center;margin-top:12px;">👑 UniPack Master is included with Membership Elite when it launches.</p>
+    <p style="font-size:0.7rem;color:var(--gray);text-align:center;margin-top:14px;">Membership checkout via Stripe · Cancel anytime</p>
     <div style="text-align:center;margin-top:6px;"><a style="font-family:'Orbitron',sans-serif;font-size:0.46rem;letter-spacing:2px;color:var(--gray);cursor:pointer;" onclick="closePaywall()">Maybe later</a></div>
   </div>
 </div>
-<!-- ════════ PLANS POPUP — Full 4-Tier Pricing ════════ -->
+<!-- ════════ PLANS POPUP — Membership Inclusions ════════ -->
 <div class="modal-overlay" id="plansModal">
   <div class="modal modal-plans">
     <button class="modal-close" onclick="closePlansPopup()">✕</button>
     <div class="plans-header">
-      <div class="plans-eyebrow">Choose Your Tier</div>
+      <div class="plans-eyebrow">Included With Membership</div>
       <h2 class="plans-title">UniPack Studio · Plans</h2>
-      <p class="plans-sub">Cancel anytime · Secure Stripe checkout</p>
+      <p class="plans-sub">UniPack Pro and Elite come with your UniBeatz Membership — no separate subscription.</p>
     </div>
     <div class="pricing-grid pricing-grid-4">
       <!-- STARTER -->
@@ -587,8 +572,8 @@
       <div class="price-card featured">
         <div class="price-badge">Most Popular</div>
         <div class="price-name">💎 UniPack PRO</div>
-        <div class="price-amount">$9.99</div>
-        <div class="price-period">/ month</div>
+        <div class="price-amount">Included</div>
+        <div class="price-period">with Membership Starter · $29/mo</div>
         <ul class="price-features">
           <li><b>Unlimited exports</b></li>
           <li>50 files per pack</li>
@@ -599,13 +584,13 @@
           <li>MIDI Studio (1 pattern)</li>
           <li>Save 5 projects · No watermark</li>
         </ul>
-        <button class="btn-gold btn-full" onclick="closePlansPopup();upgradeTo('pro')">Upgrade to UniPack Pro</button>
+        <a href="index.html#membership" class="btn-gold btn-full" style="display:block;text-align:center;text-decoration:none;" onclick="closePlansPopup()">Get Membership Starter — $29/mo</a>
       </div>
       <!-- ELITE -->
       <div class="price-card price-card-elite">
         <div class="price-name">🥇 UniPack ELITE</div>
-        <div class="price-amount">$19.99</div>
-        <div class="price-period">/ month</div>
+        <div class="price-amount">Included</div>
+        <div class="price-period">with Membership Pro · $79/mo</div>
         <ul class="price-features">
           <li><b>Everything in Pro</b></li>
           <li>100 files per pack</li>
@@ -615,14 +600,14 @@
           <li>Save 20 projects</li>
           <li>Discord access</li>
         </ul>
-        <button class="btn-gold btn-full" onclick="closePlansPopup();upgradeTo('elite')">Upgrade to UniPack Elite</button>
+        <a href="index.html#membership" class="btn-gold btn-full" style="display:block;text-align:center;text-decoration:none;" onclick="closePlansPopup()">Get Membership Pro — $79/mo</a>
       </div>
       <!-- MASTER -->
       <div style="display:none" aria-hidden="true"><div class="price-card price-card-master">
         <div class="price-badge price-badge-soon">Coming Soon</div>
         <div class="price-name">👑 UniPack MASTER</div>
-        <div class="price-amount">$39.99</div>
-        <div class="price-period">/ month</div>
+        <div class="price-amount">Included</div>
+        <div class="price-period">with Membership Elite · when it launches</div>
         <ul class="price-features">
           <li><b>Everything in Elite</b></li>
           <li>200 files per pack</li>
@@ -636,7 +621,7 @@
         <button class="btn-master btn-full" onclick="closePlansPopup();joinMasterWaitlist()">🔔 Notify Me When Live</button>
       </div>
     </div></div>
-    <p class="plans-footer">All paid tiers include a 30-day cancel-anytime policy. Subscriptions auto-renew monthly until canceled.</p>
+    <p class="plans-footer">UniBeatz Membership — cancel anytime. Subscriptions auto-renew monthly until canceled.</p>
   </div>
 </div>
 <!-- ════════ ADMIN PANEL (Eugene only) ════════ -->
@@ -729,7 +714,7 @@ let livePreviewSliceId = null;
 let liveLoopEnabled = false;
 let reverbImpulseBuffer = null;
 // ════════════════════════════════════════
-// PUBLIC PAID TIERS: Pro $9.99 | Elite $19.99
+// UniPack tiers are included with UniBeatz Membership: Pro with Starter, Elite with Pro, Master with Elite (when it launches).
 // Legacy internal tier keys are retained for account compatibility.
 // ════════════════════════════════════════
 const TIER = {
@@ -1075,9 +1060,9 @@ function getTierInfo(tier) {
   tier = tier || getTier();
   const info = {
     starter: { name: 'Starter', price: 'Free', icon: '🆓', color: '#888' },
-    pro: { name: 'Pro', price: '$9.99/mo', icon: '💎', color: '#00AAFF' },
-    elite: { name: 'Elite', price: '$19.99/mo', icon: '🥇', color: '#C9A84C' },
-    master: { name: 'Master', price: '$39.99/mo', icon: '👑', color: '#9B30FF' },
+    pro: { name: 'Pro', price: 'Included with Membership', icon: '💎', color: '#00AAFF' },
+    elite: { name: 'Elite', price: 'Included with Membership', icon: '🥇', color: '#C9A84C' },
+    master: { name: 'Master', price: 'Included with Membership Elite', icon: '👑', color: '#9B30FF' },
   };
   return info[tier] || info.starter;
 }
@@ -1356,7 +1341,7 @@ function switchSection(name) {
   // Tier check for Loops section (Starter doesn't get loops)
   if(name === 'loops' && getTier() === TIER.STARTER) {
     showToast('🔒 Loops section is a Pro feature. Upgrade to unlock.', 'error');
-    setTimeout(() => showPaywall('Loops section is unlocked with Pro tier ($9.99/mo).'), 600);
+    setTimeout(() => showPaywall('Loops are included with UniBeatz Membership — Starter $29/mo.'), 600);
     return;
   }
   // 'A' = one-shots, 'B' = loops, MIDI doesn't use SEC (separate state)
@@ -1690,7 +1675,7 @@ async function trimSelection(sec) {
   if(!s.trimSelection) { showToast('Drag on the waveform to select a region first', 'error'); return; }
   if(!hasFeature('fx.bass')) {
     showToast('🔒 Trim is a Pro feature. Upgrade to unlock.', 'error');
-    setTimeout(() => showPaywall('Audio Trim is unlocked with Pro tier ($9.99/mo).'), 600);
+    setTimeout(() => showPaywall('Audio Trim is included with UniBeatz Membership — Starter $29/mo.'), 600);
     return;
   }
   const { start, end } = s.trimSelection;
@@ -1823,7 +1808,7 @@ function addSliceAtPlayhead(sec) {
   // Use file limit as a soft cap on slice count per section
   const sliceMax = Math.max(1, Math.floor(limits.files / 2));
   if(s.slices.length >= sliceMax) {
-    if(getTier() === TIER.STARTER) showPaywall(`You've reached ${sliceMax} slices (Starter tier limit). Upgrade to Pro for more.`);
+    if(getTier() === TIER.STARTER) showPaywall(`You've reached ${sliceMax} slices (Starter tier limit). Get more with UniBeatz Membership.`);
     else showToast('Slice limit reached for this tier', 'error');
     return;
   }
@@ -2023,7 +2008,7 @@ function autoNameAllSlices(sec) {
   if(!s.slices.length) { showToast('No slices to rename', 'error'); return; }
   if(getTier() === TIER.STARTER) {
     showToast('🔒 Smart auto-naming is a Pro feature', 'error');
-    setTimeout(() => showPaywall('Smart auto-naming with category detection is unlocked with Pro tier ($9.99/mo).'), 600);
+    setTimeout(() => showPaywall('Smart auto-naming is included with UniBeatz Membership — Starter $29/mo.'), 600);
     return;
   }
   pushUndo('Auto-name all slices');
@@ -2112,7 +2097,7 @@ function updateFx(type, value, sec) {
     const sliderId = 'fx' + type.charAt(0).toUpperCase() + type.slice(1) + sec;
     const slider = document.getElementById(sliderId);
     if(slider) slider.value = 0;
-    setTimeout(() => showPaywall(`${labelName} is unlocked with Pro tier ($9.99/mo).`), 600);
+    setTimeout(() => showPaywall(`${labelName} is included with UniBeatz Membership — Starter $29/mo.`), 600);
     return;
   }
   sec = sec || activeSection;
@@ -2361,7 +2346,7 @@ function toggleLoop(sec) {
 function toggleReverse(sec) {
   if(!hasFeature('fx.reverse')) {
     showToast('🔒 Reverse is a Pro feature. Upgrade to unlock.', 'error');
-    setTimeout(() => showPaywall('Reverse audio is unlocked with Pro tier ($9.99/mo).'), 600);
+    setTimeout(() => showPaywall('Reverse audio is included with UniBeatz Membership — Starter $29/mo.'), 600);
     return;
   }
   sec = sec || activeSection;
@@ -2593,7 +2578,7 @@ function refreshMidiAccess() {
   });
   if(note) {
     if(!canPresets) {
-      note.textContent = '🔒 Vibe presets unlock with Elite tier ($19.99/mo)';
+      note.textContent = '🔒 Vibe presets are included with UniBeatz Membership — Pro $79/mo';
       note.classList.add('show');
     } else {
       note.classList.remove('show');
@@ -2611,14 +2596,14 @@ function refreshMidiAccess() {
   });
 }
 function toggleMidiStep(trackId, step) {
-  if(getTier() === TIER.STARTER) { showToast('🔒 Upgrade to Pro to use MIDI Studio', 'error'); return; }
+  if(getTier() === TIER.STARTER) { showToast('🔒 MIDI Studio is included with UniBeatz Membership — Starter $29/mo', 'error'); return; }
   midiState.steps[trackId][step] = !midiState.steps[trackId][step];
   const cell = document.querySelector(`.midi-step[data-track="${trackId}"][data-step="${step}"]`);
   if(cell) cell.classList.toggle('on', midiState.steps[trackId][step]);
 }
 function loadMidiPreset(presetId) {
-  if(getTier() === TIER.STARTER) { showToast('🔒 Upgrade to Pro for MIDI Studio', 'error'); return; }
-  if(getTier() === TIER.PRO) { showToast('🔒 Vibe presets are an Elite feature ($19.99/mo)', 'error'); return; }
+  if(getTier() === TIER.STARTER) { showToast('🔒 MIDI Studio is included with UniBeatz Membership — Starter $29/mo', 'error'); return; }
+  if(getTier() === TIER.PRO) { showToast('🔒 Vibe presets are included with UniBeatz Membership — Pro $79/mo', 'error'); return; }
   const preset = MIDI_PRESETS[presetId];
   if(!preset) return;
   pushUndo('Load ' + preset.name + ' preset');
@@ -2649,7 +2634,7 @@ function updateMidiTempo(val) {
 }
 // ═════ MIDI PLAYBACK ENGINE ═════
 function toggleMidiPlay() {
-  if(getTier() === TIER.STARTER) { showToast('🔒 Upgrade to Pro for MIDI Studio', 'error'); return; }
+  if(getTier() === TIER.STARTER) { showToast('🔒 MIDI Studio is included with UniBeatz Membership — Starter $29/mo', 'error'); return; }
   if(midiState.playing) stopMidiPlay(); else startMidiPlay();
 }
 function startMidiPlay() {
@@ -2775,15 +2760,15 @@ function playSliceSample(sliceId, ctx) {
 }
 // ═════ SAVE / LOAD MIDI PATTERNS ═════
 function saveMidiPattern() {
-  if(getTier() === TIER.STARTER) { showToast('🔒 Upgrade to Pro to save patterns', 'error'); return; }
+  if(getTier() === TIER.STARTER) { showToast('🔒 Saving patterns is included with UniBeatz Membership — Starter $29/mo', 'error'); return; }
   // Check tier limit
   const limits = getLimits();
   const max = (limits.midi && limits.midi.patterns) || 0;
   if(midiState.patterns.length >= max) {
     const info = getTierInfo();
     const nextTier = getTier() === TIER.PRO ? 'elite' : 'master';
-    showToast(`🔒 ${info.name} tier allows ${max} pattern${max === 1 ? '' : 's'}. Upgrade to ${nextTier === 'elite' ? 'Elite' : 'Master'} for more!`, 'error');
-    setTimeout(() => showPaywall(`You've reached your saved pattern limit. Upgrade your tier to save more.`), 600);
+    showToast(`🔒 ${info.name} tier allows ${max} pattern${max === 1 ? '' : 's'}. Get more with UniBeatz Membership!`, 'error');
+    setTimeout(() => showPaywall(`You've reached your saved pattern limit. Get more with UniBeatz Membership.`), 600);
     return;
   }
   // Check if grid has any beats
@@ -3039,7 +3024,7 @@ async function openSaveProjectModal() {
   document.getElementById('saveProjectModal').classList.add('show');
   const info = document.getElementById('saveProjectInfo');
   if(overLimit) {
-    info.innerHTML = `⚠️ You're at your ${limit}-project limit for ${getTierInfo().name} tier. Saving will replace the oldest project. <a style="color:var(--gold);cursor:pointer;" onclick="closeSaveProjectModal();showPaywall('Upgrade your tier to save more projects.');">Upgrade tier →</a>`;
+    info.innerHTML = `⚠️ You're at your ${limit}-project limit for ${getTierInfo().name} tier. Saving will replace the oldest project. <a style="color:var(--gold);cursor:pointer;" onclick="closeSaveProjectModal();showPaywall('Get more projects with UniBeatz Membership.');">Upgrade with Membership →</a>`;
     info.classList.add('warn');
   } else {
     info.innerHTML = `Projects saved: ${projects.length} / ${limit >= 999 ? '∞' : limit}`;
@@ -3419,7 +3404,7 @@ async function buildUniPackZipBlob(options = {}) {
   const totalFiles = totalSlices + totalMidi;
   if(totalFiles > fileLimit) {
     const info = getTierInfo();
-    showPaywall(`Your ${info.name} tier allows ${fileLimit} files per pack. You have ${totalFiles}. Upgrade for higher limits.`);
+    showPaywall(`Your ${info.name} tier allows ${fileLimit} files per pack. You have ${totalFiles}. Get higher limits with UniBeatz Membership.`);
     return null;
   }
   const packName = (document.getElementById('packName').value || 'UntitledPack').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -3480,7 +3465,7 @@ async function exportPack() {
   const usage = getUsage();
   const limits = getLimits();
   if(getTier() === TIER.STARTER && usage.current.exports >= limits.exports) {
-    showPaywall(`You've used all ${limits.exports} free exports this month. Upgrade to Pro for unlimited.`);
+    showPaywall(`You've used all ${limits.exports} free exports this month. Get unlimited exports with UniBeatz Membership.`);
     return;
   }
   const built = await buildUniPackZipBlob();
@@ -3590,7 +3575,7 @@ function writeStr(view, offset, str) {
 }
 async function pushToWorld() {
   if(!isPro()) {
-    showPaywall('Push to UniBeatz World marketplace is a Pro feature. Upgrade to publish your packs directly to our marketplace.');
+    showPaywall('Push to UniBeatz World marketplace is included with UniBeatz Membership — Starter $29/mo.');
     return;
   }
   if(!currentUser) {
@@ -3692,50 +3677,29 @@ function upgradeToPro() {
   upgradeTo('pro');
 }
 // ════════════════════════════════════════
-// 4-TIER STRIPE CHECKOUT FLOW
+// MEMBERSHIP UPGRADE FLOW
+// UniPack Pro/Elite are included with UniBeatz Membership —
+// there is no standalone UniPack checkout anymore.
+// Standalone UniPack Stripe links were retired Dec 10, 2026 (do not re-add).
 // ════════════════════════════════════════
 const STRIPE_URLS = {
-  pro:   'https://buy.stripe.com/00w3co4Z4cpg9ikfBI93y01',
-  elite: 'https://buy.stripe.com/14AdR2ezEexo6689dk93y02',
-  master: null, // Coming soon — uses waitlist instead
+  pro: null,   // retired — included with Membership Starter ($29/mo)
+  elite: null, // retired — included with Membership Pro ($79/mo)
+  master: null, // Coming soon — included with Membership Elite when it launches
 };
-// Stripe Pro Subscription Link (legacy alias)
-const STRIPE_PRO_URL = STRIPE_URLS.pro;
 function upgradeTo(targetTier) {
   if(!currentUser) {
     showToast('Sign up first to upgrade', 'error');
     setTimeout(() => goPage('signup'), 600);
     return;
   }
-  if(!STRIPE_URLS[targetTier]) {
-    showToast('This tier is not yet available', 'error');
-    return;
-  }
   if(getTier() === targetTier) {
     showToast("You're already on " + getTierInfo(targetTier).name + "!", 'info');
     return;
   }
-  // ═════ REAL STRIPE CHECKOUT ═════
-  const stripeUrl = STRIPE_URLS[targetTier];
-  const checkoutUrl = stripeUrl
-    + '?prefilled_email=' + encodeURIComponent(currentUser.email)
-    + '&client_reference_id=' + encodeURIComponent(currentUser.username || currentUser.uid);
-  const info = getTierInfo(targetTier);
-  showToast('🚀 Opening ' + info.icon + ' ' + info.name + ' checkout...');
-  // Mark pending upgrade
-  localStorage.setItem('unipack_pending_upgrade', JSON.stringify({
-    username: currentUser.username,
-    targetTier: targetTier,
-    timestamp: Date.now()
-  }));
-  // Open Stripe Checkout in new tab
-  window.open(checkoutUrl, '_blank');
+  // UniPack tiers come with UniBeatz Membership — send the user there.
   closePaywall();
-  // Wait + poll Firestore for tier change
-  setTimeout(() => {
-    showToast('⏳ Waiting for payment confirmation...', 'info');
-    pollForUpgrade(0, targetTier);
-  }, 5000);
+  window.location.href = 'index.html#membership';
 }
 // Legacy alias — keep existing buttons working
 function processProUpgrade() { upgradeTo('pro'); }
@@ -3826,7 +3790,7 @@ function refreshUsageMeter() {
     const pct = (used / max) * 100;
     fill.style.width = pct + '%';
     fill.classList.toggle('warn', pct >= 66);
-    note.innerHTML = `Resets monthly · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeTo('pro')">Upgrade to Pro</a>`;
+    note.innerHTML = `Resets monthly · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeTo('pro')">Upgrade with Membership</a>`;
   } else {
     label.textContent = info.icon + ' ' + info.name + ' Tier';
     count.textContent = `${used} exports · ${limits.exports >= 999 ? 'UNLIMITED' : limits.exports + '/mo'}`;
@@ -3835,9 +3799,9 @@ function refreshUsageMeter() {
     const nextTier = tier === TIER.PRO ? 'elite' : (tier === TIER.ELITE ? 'master' : null);
     if(nextTier && nextTier !== 'master') {
       const nextInfo = getTierInfo(nextTier);
-      note.innerHTML = `${info.name} member · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeTo('${nextTier}')">Upgrade to ${nextInfo.name}</a>`;
+      note.innerHTML = `${info.name} member · <a style="color:var(--gold);cursor:pointer;" onclick="upgradeTo('${nextTier}')">Get ${nextInfo.name} with Membership</a>`;
     } else if(nextTier === 'master') {
-      note.innerHTML = `${info.name} member · <a style="color:#9B30FF;cursor:pointer;" onclick="document.getElementById('pricing')?.scrollIntoView({behavior:'smooth'})">Master coming soon 👑</a>`;
+      note.innerHTML = `${info.name} member · <a style="color:#9B30FF;cursor:pointer;" onclick="window.location.href='index.html#membership'">Master included with Membership Elite when it launches 👑</a>`;
     } else {
       note.innerHTML = `👑 Master tier · Max access`;
     }
