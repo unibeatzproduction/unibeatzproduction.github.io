@@ -73,6 +73,19 @@
 #channelSourceBadge{display:inline-block;padding:2px 8px;border-radius:999px;font-family:Orbitron,sans-serif;font-size:.35rem;letter-spacing:1.5px;margin-left:8px;vertical-align:middle}
 #channelSourceBadge.live365-badge{background:rgba(0,170,255,.15);border:1px solid rgba(64,208,255,.4);color:#40D0FF;}
 #channelSourceBadge.ub-badge{background:rgba(201,168,76,.15);border:1px solid rgba(240,192,64,.4);color:#F0C040;}
+
+.top25-home{margin-top:14px;border:1px solid rgba(240,192,64,.45);border-radius:16px;background:rgba(0,0,0,.4);padding:18px 16px;text-align:center}
+.top25-home h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:#F0C040;margin:0 0 4px}
+.top25-home p{color:#cbd3e4;font-size:.9rem;margin:0 0 14px}
+.top25-home img{width:100%;max-width:520px;height:auto;border-radius:12px;border:1px solid rgba(240,192,64,.4)}
+.directory-logos{margin-top:14px;border:1px solid rgba(64,208,255,.35);border-radius:16px;background:rgba(0,0,0,.34);padding:18px 16px;text-align:center}
+.directory-logos h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:#F0C040;margin:0 0 4px}
+.directory-logos p{color:#cbd3e4;font-size:.9rem;margin:0 0 14px}
+.directory-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.directory-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;text-decoration:none;font-family:Orbitron,sans-serif;font-size:.5rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);color:#fff;background:#111}
+.directory-badge .dir-mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-weight:900;font-size:.62rem;color:#fff}
+.dir-live365 .dir-mark{background:#00AAFF}.dir-orb .dir-mark{background:#E63329}.dir-streema .dir-mark{background:#7AC142}.dir-mytuner .dir-mark{background:#FF6B00}.dir-netplayer .dir-mark{background:#6C3CE9}
+.directory-badge:hover{border-color:#F0C040;color:#F0C040}
 </style>
 </head>
 <body>
@@ -146,6 +159,26 @@
       </div>
 
       <div class="compact-note">Main station powered by Live365. Switch to a genre channel below to hear approved tracks by style.</div>
+      <!-- UniBeatz Radio Top 25 Q4 2026 — home screen -->
+      <div class="top25-home">
+        <h2>👑 UniBeatz Radio Top 25</h2>
+        <p>Q4 2026 quarterly chart — #1 MosWanted VIP "Like Mike". Vote with 👍 on genre channels to move your artist up next quarter.</p>
+        <img src="top25-q4-2026.jpg" alt="UniBeatz Radio Top 25 Q4 2026 chart" loading="lazy"/>
+      </div>
+
+      <!-- Listen Everywhere — station directory logos -->
+      <div class="directory-logos">
+        <h2>🎧 Listen Everywhere</h2>
+        <p>UniBeatz Radio is listed on these directories — pick your favorite and share it.</p>
+        <div class="directory-row">
+          <a class="directory-badge dir-live365" href="https://live365.com/station/UniBeatz-Radio-a01878" target="_blank" rel="noopener"><span class="dir-mark">L365</span>Live365 ↗</a>
+          <a class="directory-badge dir-orb" href="https://onlineradiobox.com/us/unibeatz/" target="_blank" rel="noopener"><span class="dir-mark">ORB</span>Online Radio Box ↗</a>
+          <a class="directory-badge dir-streema" href="https://streema.com/radios/UniBeatz_Radio" target="_blank" rel="noopener"><span class="dir-mark">S</span>Streema ↗</a>
+          <a class="directory-badge dir-mytuner" href="https://mytuner-radio.com/radio/unibeatz-radio-523198/" target="_blank" rel="noopener"><span class="dir-mark">my</span>myTuner ↗</a>
+          <a class="directory-badge dir-netplayer" href="https://netplayer.net/radio/uni-beatz-radio-87796" target="_blank" rel="noopener"><span class="dir-mark">N</span>NetPlayer ↗</a>
+        </div>
+      </div>
+
 
       <!-- Listen Everywhere — station directory promo -->
       <div class="listen-everywhere">
@@ -285,6 +318,7 @@
 <script type="module" src="radio.js"></script>
 <script type="module" src="radio-player.js"></script>
 <script src="radio-pwa-register.js"></script>
+<script type="module" src="radio-live-features.js?v=20261216"></script>
 
 <!-- Genre Channel Engine + Main Station Player -->
 <script type="module">
@@ -364,6 +398,7 @@ function switchGenre(genre) {
     channelAudio.pause();
     channelAudio.src = '';
     bar.classList.remove('visible');
+    window.dispatchEvent(new CustomEvent('ub-track-changed',{detail:null}));
     return;
   }
   // Mark as UniBeatz genre channel
@@ -400,6 +435,7 @@ function playIndex(index) {
   channelAudio.play().then(() => { chPlay.textContent = '⏸'; }).catch(() => { chPlay.textContent = '▶'; });
   barTitle.textContent  = track.trackTitle  || 'Untitled';
   barArtist.textContent = (track.artistName || 'Unknown') + ' · ' + currentGenre;
+  window.dispatchEvent(new CustomEvent('ub-track-changed',{detail:{id:track.id,trackTitle:track.trackTitle||'',artistName:track.artistName||'',genre:currentGenre}}));
 }
 
 channelAudio.addEventListener('ended', () => playIndex(queueIndex + 1));

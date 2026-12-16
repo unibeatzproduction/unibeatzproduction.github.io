@@ -1,5 +1,5 @@
 // radio-sw.js — UniBeatz Radio PWA Service Worker v3
-const CACHE = 'unibeatz-radio-v3';
+const CACHE = 'unibeatz-radio-v4';
 
 const SHELL = [
   '/radio.css',
