@@ -449,8 +449,8 @@ loadFirestoreBeats();
     <span class="sec-line"></span>
   </div>
   <p style="max-width:760px;margin:0 auto 26px;text-align:center;font-size:1rem;line-height:1.6;color:rgba(240,237,232,0.78);padding:0 20px;">Why join? Members get <strong style="color:var(--gold-light);">full Message to the Artist episodes</strong>, <strong style="color:var(--gold-light);">Top 25 voting power</strong>, <strong style="color:var(--gold-light);">priority requests + shoutouts</strong> on stream, and <strong style="color:var(--gold-light);">early clips</strong> before everybody else. Support independent artists with us — real music, real artists, real support.</p>
-  <div class="plans-grid">
-    <div class="plan-card">
+  <div class="plans-grid" style="max-width:440px;">
+    <div class="plan-card featured">
       <div class="plan-name">Membership Starter</div>
       <div class="plan-price">$29</div>
       <div class="plan-period">/ month</div>
@@ -459,38 +459,8 @@ loadFirestoreBeats();
         <li>Top 25 voting power — help decide the quarterly chart</li>
         <li>Priority requests + shoutouts on stream</li>
         <li>Early clips before everybody else</li>
-        <li>Radio perks — members-only DJ set replays</li>
-        <li>UniPack Pro included</li>
-        <li>Battle Pass included</li>
-        <li>Email Support</li>
       </ul>
       <button class="btn-gold btn-full" onclick="openModal('Membership Starter','$29/month',UB_MEMBERSHIP_LINKS.starter)">Get Started</button>
-    </div>
-    <div class="plan-card featured">
-      <div class="plan-badge">Most Popular</div>
-      <div class="plan-name">Membership Pro</div>
-      <div class="plan-price">$79</div>
-      <div class="plan-period">/ month</div>
-      <ul class="plan-features">
-        <li>Everything in Starter</li>
-        <li>UniPack Elite included</li>
-        <li>Battle Elite included</li>
-        <li>10% Off Studio Bookings</li>
-      </ul>
-      <button class="btn-gold btn-full" onclick="openModal('Membership Pro','$79/month',UB_MEMBERSHIP_LINKS.pro)">Go Pro</button>
-    </div>
-    <div class="plan-card">
-      <div class="plan-name">Membership Elite</div>
-      <div class="plan-price">$149</div>
-      <div class="plan-period">/ month</div>
-      <ul class="plan-features">
-        <li>Everything in Pro</li>
-        <li>Free Monthly Studio Hour</li>
-        <li>VIP Direct Access</li>
-        <li>20% Off Merch</li>
-        <li>UniPack Master included when it launches</li>
-      </ul>
-      <button class="btn-gold btn-full" onclick="openModal('Membership Elite','$149/month',UB_MEMBERSHIP_LINKS.elite)">Go Elite</button>
     </div>
   </div>
 </section>
@@ -910,7 +880,7 @@ function slideVideo(dir){const t=document.getElementById('videosTrack');t.scroll
 // MODALS
 // MEMBERSHIP CHECKOUT LINKS — paste real Stripe Payment Links here when created.
 // Until a link is set, its checkout shows an honest "coming soon" state, never a fake payment.
-const UB_MEMBERSHIP_LINKS = { starter: 'https://buy.stripe.com/cNi14g3V00Gy1PS89g93y0A', pro: 'https://buy.stripe.com/bJe4gs9fk2OG1PS2OW93y0B', elite: 'https://buy.stripe.com/9B6eV62QW4WO2TW75c93y0C' };
+const UB_MEMBERSHIP_LINKS = { starter: 'https://buy.stripe.com/cNi14g3V00Gy1PS89g93y0A' };
 let _stripe='';
 function openModal(name,price,stripe=''){
   // If a beat-license modal replaced the shared modal body, restore it first.
